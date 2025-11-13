@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlmostPrompting • Master AI Prompting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --success: #4ade80;
+            --success-dark: #22c55e;
+            --warning: #facc15;
+            --error: #f87171;
+            --error-dark: #ef4444;
+            --info: #60a5fa;
+            --light: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+            --text: #1e293b;
+            --border-radius: 16px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 32px 24px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid var(--gray-200);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+        
+        .card-title i {
+            color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .input-section {
+            margin-bottom: 24px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--gray-800);
+            font-size: 1.05rem;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            resize: vertical;
+            transition: var(--transition);
+            font-family: inherit;
+            max-height: 200px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        textarea::placeholder {
+            color: var(--gray-300);
+        }
+        
+        .framework-selector {
+            margin: 24px 0;
+        }
+        
+        select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            appearance: none;
+            background-image: url("image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23475569'%3e%3cpath d='M15.3 9.3a1 1 0 0 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.4l3.3 3.29 3.3-3.3z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+            padding-right: 48px;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .generate-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 18px 24px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .generate-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(67, 97, 238, 0.4);
+        }
+        
+        .generate-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        .generate-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Advanced Score Card */
+        .score-card {
+            text-align: center;
+            padding: 24px;
+            border-radius: var(--border-radius);
+            margin: 24px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid var(--gray-200);
+        }
+        
+        .score-display {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 16px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .score-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--gray-800);
+        }
+        
+        .score-description {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .score-progress {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .score-progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        /* Metrics display */
+        .metrics {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .metric {
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+        
+        /* Output Section */
+        .output-section {
+            margin-top: 24px;
+        }
+        
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .output-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        
+        .copy-btn {
+            background: white;
+            border: 2px solid var(--gray-200);
+            color: var(--primary);
+            padding: 10px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .copy-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .copy-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .output-text {
+            background: var(--gray-100);
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 24px;
+            min-height: 180px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', monospace;
+        }
+        
+        /* Improved color coding */
+        .present {
+            background: rgba(74, 222, 128, 0.2);
+            color: #166534;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 600;
+            border-left: 3px solid var(--success);
+            display: inline-block;
+            margin: 2px 0;
+        }
+        
+        .missing {
+            background: rgba(248, 113, 113, 0.2);
+            color: #991b1b;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 600;
+            border-left: 3px solid var(--error);
+            display: inline-block;
+            margin: 2px 0;
+            text-decoration: none;
+        }
+        
+        /* Framework Info */
+        .framework-info {
+            margin-top: 24px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        .framework-toggle {
+            background: var(--gray-100);
+            padding: 16px 24px;
+            font-weight: 600;
+            color: var(--gray-800);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .framework-toggle:hover {
+            background: var(--gray-200);
+        }
+        
+        .framework-content {
+            padding: 24px;
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-top: none;
+            display: none;
+        }
+        
+        .framework-content.active {
+            display: block;
+        }
+        
+        .framework-content h3 {
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .framework-content p {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+        
+        /* Best Practices Section */
+        .best-practices {
+            margin-top: 24px;
+            background: rgba(251, 191, 36, 0.15);
+            border: 2px solid var(--warning);
+            border-radius: var(--border-radius);
+            padding: 20px;
+        }
+        
+        .best-practices h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            color: #d97706;
+            font-size: 1.2rem;
+        }
+        
+        .best-practices ul {
+            padding-left: 20px;
+            color: var(--gray-800);
+        }
+        
+        .best-practices li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            header {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .content {
+                padding: 24px 16px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            textarea {
+                min-height: 100px;
+                padding: 14px;
+            }
+            
+            select {
+                padding: 14px;
+                padding-right: 44px;
+            }
+            
+            .generate-btn {
+                padding: 16px;
+                font-size: 1rem;
+            }
+            
+            .score-display {
+                font-size: 2.8rem;
+            }
+            
+            .output-text {
+                padding: 18px;
+                font-size: 1rem;
+            }
+            
+            .copy-btn {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .metrics {
+                gap: 10px;
+            }
+            
+            .metric-value {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .score-display {
+                font-size: 2.2rem;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray-600);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--gray-300);
+        }
+        
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-top: 8px;
+        }
+        
+        .char-counter.warning {
+            color: var(--error);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-magic"></i>
+                <h1>AlmostPrompting</h1>
+            </div>
+            <p class="subtitle">You're almost there! Master AI prompting with expert frameworks and instant feedback</p>
+        </header>
+        
+        <div class="content">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-edit"></i>
+                    <span>Your Prompt</span>
+                </div>
+                
+                <div class="input-section">
+                    <label for="user-input">What would you like the AI to do?</label>
+                    <textarea id="user-input" placeholder="Example: 'Generate test cases for login functionality'">Generate test cases</textarea>
+                    <div class="char-counter" id="char-count">0/10000</div>
+                </div>
+                
+                <div class="framework-selector">
+                    <label for="framework">Choose a Prompt Framework:</label>
+                    <select id="framework">
+                        <option value="create">CREATE • Comprehensive prompts</option>
+                        <option value="race">RACE • Role-based instructions</option>
+                        <option value="tag">TAG • Simple task-focused</option>
+                        <option value="cot">Chain of Thought • Step-by-step reasoning</option>
+                        <option value="role">Role-Based • Expert persona</option>
+                        <option value="crispe">CRISPE • Detailed specifications</option>
+                        <option value="ape">APE • Automatic prompt engineering</option>
+                        <option value="irc">IRC • Intent, Response, Context</option>
+                        <option value="bab">BAB • Before-After-Bridge</option>
+                        <option value="star">STAR • Situation, Task, Action, Result</option>
+                        <option value="ppp">PPP • Problem, Prompt, Parameters</option>
+                        <option value="custom">Custom • Your own structure</option>
+                    </select>
+                </div>
+                
+                <button class="generate-btn" id="generate-btn">
+                    <span id="btn-text">Analyze & Improve My Prompt</span>
+                </button>
+            </div>
+            
+            <div class="score-card" id="score-card" style="display: none;">
+                <div class="score-label">Your Prompt Quality Score</div>
+                <div class="score-display" id="score-display">-</div>
+                <div class="score-progress">
+                    <div class="score-progress-fill" id="score-progress" style="width: 0%"></div>
+                </div>
+                <div class="score-description" id="score-description">
+                    Enter your prompt to receive a comprehensive quality analysis.
+                </div>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-value" id="clarity-score">-</div>
+                        <div class="metric-label">Clarity</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value" id="specificity-score">-</div>
+                        <div class="metric-label">Specificity</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value" id="context-score">-</div>
+                        <div class="metric-label">Context</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value" id="format-score">-</div>
+                        <div class="metric-label">Format</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="output-header">
+                    <div class="output-title">Your Improved Prompt</div>
+                    <button class="copy-btn" id="copy-btn" disabled>
+                        <i class="far fa-copy"></i>
+                        <span>Copy</span>
+                    </button>
+                </div>
+                <div class="output-text" id="output-text">
+                    <div class="empty-state">
+                        <i class="fas fa-comment-dots"></i>
+                        <p>Your improved prompt will appear here after analysis</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="framework-info">
+                <div class="framework-toggle" id="framework-toggle">
+                    <span>Learn About This Framework</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="framework-content" id="framework-content">
+                    <h3>CREATE Framework</h3>
+                    <p><strong>C</strong>ontext, <strong>R</strong>equest, <strong>E</strong>xamples, <strong>A</strong>djustments, <strong>T</strong>ry again, <strong>E</strong>valuate</p>
+                    <p>This comprehensive framework ensures your prompt includes all essential elements for high-quality AI responses.</p>
+                </div>
+            </div>
+            
+            <div class="best-practices">
+                <h3><i class="fas fa-lightbulb"></i> Universal Prompt Engineering Best Practices</h3>
+                <ul>
+                    <li><strong>Be specific and detailed</strong> - Vague prompts yield vague results</li>
+                    <li><strong>Provide context</strong> - Help the AI understand your situation and needs</li>
+                    <li><strong>Define output format</strong> - Specify structure, length, tone, and style</li>
+                    <li><strong>Include examples</strong> - Show what good output looks like</li>
+                    <li><strong>Set constraints</strong> - Define what to avoid or include</li>
+                    <li><strong>Iterate and refine</strong> - Use the AI's response to improve your next prompt</li>
+                    <li><strong>Assign roles</strong> - "You are an expert in..." yields better results</li>
+                    <li><strong>Use step-by-step reasoning</strong> - For complex problems, ask for CoT</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Security: Input sanitization function
+        function sanitizeInput(str) {
+            if (typeof str !== 'string') return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '<')
+                .replace(/>/g, '>')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+        
+        // Utility: Truncate long strings safely
+        function safeTruncate(str, maxLength = 100) {
+            if (str.length <= maxLength) return str;
+            return str.substring(0, maxLength) + '...';
+        }
+        
+        // FIXED: Advanced context detection that recognizes role-based context
+        function hasContext(input) {
+            const lowerInput = input.toLowerCase().trim();
+            
+            // Explicit context keywords
+            const explicitContext = [
+                'context', 'background', 'situation', 'scenario', 'setting',
+                'circumstance', 'environment', 'conditions', 'given that',
+                'considering that', 'in light of', 'based on', 'due to'
+            ];
+            
+            // Role-based context (THIS IS THE FIX!)
+            const roleContext = [
+                'as a', 'as an', 'as the', 'as someone who', 'as a person who',
+                'from the perspective of', 'from my experience as', 'being a',
+                'being an', 'in my role as', 'as a passionate', 'as a concerned',
+                'as an expert', 'as a professional', 'as a student', 'as a teacher'
+            ];
+            
+            // Situational context
+            const situationalContext = [
+                'currently', 'right now', 'at this moment', 'in today\'s world',
+                'given the current', 'considering the recent', 'after the',
+                'since the', 'following the', 'in response to'
+            ];
+            
+            // Check all context types
+            const hasExplicit = explicitContext.some(keyword => lowerInput.includes(keyword));
+            const hasRole = roleContext.some(keyword => {
+                // Ensure it's at the beginning or after a newline
+                const regex = new RegExp(`(^|\\n)\\s*${keyword.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')}`, 'i');
+                return regex.test(input);
+            });
+            const hasSituational = situationalContext.some(keyword => lowerInput.includes(keyword));
+            
+            return hasExplicit || hasRole || hasSituational;
+        }
+        
+        // Extract context from input
+        function extractContext(input) {
+            if (!input.trim()) return { context: '', remaining: input };
+            
+            const lines = input.split('\n');
+            let context = '';
+            let remainingLines = [];
+            
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (!line) continue;
+                
+                // Check if this line is context
+                if (hasContext(line)) {
+                    context = line;
+                    // Add remaining lines to remaining
+                    for (let j = i + 1; j < lines.length; j++) {
+                        remainingLines.push(lines[j]);
+                    }
+                    break;
+                } else {
+                    // If we're past potential context lines and haven't found context, stop checking
+                    if (i > 2) break;
+                }
+            }
+            
+            // If no context found, use first line as context if it starts with role phrase
+            if (!context && lines.length > 0) {
+                const firstLine = lines[0].trim();
+                if (firstLine.toLowerCase().startsWith('as a') || 
+                    firstLine.toLowerCase().startsWith('as an') ||
+                    firstLine.toLowerCase().startsWith('as the')) {
+                    context = firstLine;
+                    remainingLines = lines.slice(1);
+                }
+            }
+            
+            return {
+                context: context,
+                remaining: remainingLines.join('\n').trim()
+            };
+        }
+        
+        // Advanced prompt evaluation with proper context detection
+        function evaluatePromptAdvanced(input, framework) {
+            if (!input.trim()) {
+                return {
+                    score: 0,
+                    description: "Enter your prompt to receive a comprehensive quality analysis.",
+                    metrics: { clarity: 0, specificity: 0, context: 0, format: 0 }
+                };
+            }
+            
+            const cleanInput = sanitizeInput(input);
+            const lowerInput = cleanInput.toLowerCase();
+            let totalScore = 0;
+            const metrics = { clarity: 0, specificity: 0, context: 0, format: 0 };
+            
+            // Clarity (0-3 points)
+            const hasClearIntent = /[.?]$/g.test(input.trim()) || 
+                                 input.includes('please') || 
+                                 input.includes('can you') ||
+                                 input.includes('write') ||
+                                 input.includes('create') ||
+                                 input.includes('explain');
+            metrics.clarity = hasClearIntent ? 3 : 1;
+            
+            // Specificity (0-3 points)
+            const wordCount = input.split(/\s+/).length;
+            const hasDetails = wordCount > 15 && 
+                             (input.includes(':') || 
+                              input.includes('with') || 
+                              input.includes('including') ||
+                              input.includes('such as'));
+            metrics.specificity = wordCount > 25 ? 3 : (wordCount > 10 ? 2 : 1);
+            if (hasDetails) metrics.specificity = Math.min(3, metrics.specificity + 1);
+            
+            // Context (0-2 points) - FIXED!
+            metrics.context = hasContext(input) ? 2 : 0;
+            
+            // Format (0-2 points)
+            const formatKeywords = ['format', 'structure', 'output', 'response should', 'in the form of', 'list', 'bullet points', 'paragraph', 'tone', 'style'];
+            const formatScore = formatKeywords.some(keyword => lowerInput.includes(keyword)) ? 2 : 0;
+            metrics.format = formatScore;
+            
+            totalScore = metrics.clarity + metrics.specificity + metrics.context + metrics.format;
+            
+            // Framework-specific bonus (0-2 points)
+            let frameworkBonus = 0;
+            if (framework === 'create') {
+                const matchedElements = 0;
+                // Check for examples
+                if (lowerInput.includes('example') || lowerInput.includes('sample')) frameworkBonus++;
+                // Check for quality criteria
+                if (lowerInput.includes('criteria') || lowerInput.includes('requirement')) frameworkBonus++;
+                frameworkBonus = Math.min(2, frameworkBonus);
+            }
+            
+            totalScore += frameworkBonus;
+            totalScore = Math.min(10, Math.max(0, Math.round(totalScore)));
+            
+            // Generate description
+            let description = "";
+            if (totalScore <= 3) {
+                description = "Needs significant improvement. Add more context, be specific about what you want, and define the output format.";
+            } else if (totalScore <= 6) {
+                description = "Good start! Add more details about context, examples, or quality criteria to make it excellent.";
+            } else if (totalScore <= 8) {
+                description = "Very good! Minor additions like examples or specific constraints would make it perfect.";
+            } else {
+                description = "Excellent! Your prompt is clear, specific, and includes all essential elements.";
+            }
+            
+            return { score: totalScore, description, metrics };
+        }
+        
+        // FIXED: Analyze prompt with proper context detection
+        function analyzePrompt(input, framework) {
+            const cleanInput = sanitizeInput(input);
+            const lowerInput = cleanInput.toLowerCase();
+            const analysis = {};
+            
+            // Extract context
+            const contextExtraction = extractContext(input);
+            const contextText = contextExtraction.context;
+            const requestText = contextExtraction.remaining;
+            
+            switch(framework) {
+                case 'create':
+                    // FIXED: Proper context detection
+                    analysis.context = hasContext(input);
+                    analysis.request = requestText.length > 0 && /[a-zA-Z]/.test(requestText);
+                    analysis.examples = lowerInput.includes('example') || lowerInput.includes('sample') || lowerInput.includes('like');
+                    analysis.adjustments = lowerInput.includes('adjust') || lowerInput.includes('criteria') || lowerInput.includes('requirement') || lowerInput.includes('quality');
+                    analysis.tryAgain = lowerInput.includes('refine') || lowerInput.includes('improve') || lowerInput.includes('revise') || lowerInput.includes('again');
+                    analysis.evaluate = lowerInput.includes('evaluate') || lowerInput.includes('assess') || lowerInput.includes('check') || lowerInput.includes('verify');
+                    
+                    // Store extracted context and request for generation
+                    analysis.extractedContext = contextText;
+                    analysis.extractedRequest = requestText;
+                    break;
+                    
+                case 'race':
+                    analysis.role = lowerInput.includes('role') || lowerInput.includes('you are') || lowerInput.includes('act as') || lowerInput.includes('as a');
+                    analysis.action = requestText.length > 0 && /[a-zA-Z]/.test(requestText);
+                    analysis.context = hasContext(input);
+                    analysis.expectation = lowerInput.includes('expect') || lowerInput.includes('format') || lowerInput.includes('output') || lowerInput.includes('structure');
+                    
+                    // Store extracted context and request for generation
+                    analysis.extractedContext = contextText;
+                    analysis.extractedRequest = requestText;
+                    break;
+                    
+                default:
+                    analysis.context = hasContext(input);
+                    analysis.request = requestText.length > 0 && /[a-zA-Z]/.test(requestText);
+                    
+                    // Store extracted context and request for generation
+                    analysis.extractedContext = contextText;
+                    analysis.extractedRequest = requestText;
+            }
+            
+            return analysis;
+        }
+        
+        // Generate optimized prompt with feedback
+        function generateOptimizedPrompt(input, framework, analysis) {
+            const sanitizedInput = sanitizeInput(input.trim());
+            const contextText = analysis.extractedContext || '';
+            const requestText = analysis.extractedRequest || '';
+            
+            let prompt = "";
+            
+            switch(framework) {
+                case 'create':
+                    // FIXED: Now properly shows context as present when detected
+                    prompt += analysis.context ? 
+                        `<span class="present">Context: ${sanitizeInput(contextText)}</span>\n` : 
+                        `<span class="missing">Context: [Add background about your situation]</span>\n`;
+                    
+                    // FIXED: Request now only shows the actual request, not the context
+                    prompt += analysis.request ? 
+                        `<span class="present">Request: ${sanitizeInput(requestText)}</span>\n` : 
+                        `<span class="missing">Request: [Be specific about what you want]</span>\n`;
+                    
+                    // FIXED: Only show "Examples" element, not both "Example" and "Examples"
+                    prompt += analysis.examples ? 
+                        `<span class="present">Examples: [You provided examples]</span>\n` : 
+                        `<span class="missing">Examples: [Add 1-2 sample outputs]</span>\n`;
+                    
+                    prompt += analysis.adjustments ? 
+                        `<span class="present">Adjustments: [Quality criteria included]</span>\n` : 
+                        `<span class="missing">Adjustments: [Specify: clarity, tone, length]</span>\n`;
+                    
+                    prompt += analysis.tryAgain ? 
+                        `<span class="present">Try again: [Refinement instructions]</span>\n` : 
+                        `<span class="missing">Try again: [Ask AI to improve if needed]</span>\n`;
+                    
+                    prompt += analysis.evaluate ? 
+                        `<span class="present">Evaluate: [Success criteria]</span>` : 
+                        `<span class="missing">Evaluate: [How to verify quality]</span>`;
+                    break;
+                    
+                case 'race':
+                    prompt += analysis.role ? 
+                        `<span class="present">Role: ${sanitizeInput(contextText)}</span>\n` : 
+                        `<span class="missing">Role: [e.g., "You are a marketing expert"]</span>\n`;
+                    
+                    prompt += analysis.action ? 
+                        `<span class="present">Action: ${sanitizeInput(requestText)}</span>\n` : 
+                        `<span class="missing">Action: [What should the AI do?]</span>\n`;
+                    
+                    prompt += analysis.context ? 
+                        `<span class="present">Context: [Provided]</span>\n` : 
+                        `<span class="missing">Context: [Add relevant background]</span>\n`;
+                    
+                    prompt += analysis.expectation ? 
+                        `<span class="present">Expectation: [Format specified]</span>` : 
+                        `<span class="missing">Expectation: [e.g., "3 paragraphs, professional tone"]</span>`;
+                    break;
+                    
+                case 'tag':
+                    prompt += analysis.task ? 
+                        `<span class="present">Task: ${sanitizeInput(requestText)}</span>\n` : 
+                        `<span class="missing">Task: [What needs to be accomplished?]</span>\n`;
+                    
+                    prompt += analysis.action ? 
+                        `<span class="present">Action: [Steps provided]</span>\n` : 
+                        `<span class="missing">Action: [How should it be done?]</span>\n`;
+                    
+                    prompt += analysis.goal ? 
+                        `<span class="present">Goal: [Objective defined]</span>` : 
+                        `<span class="missing">Goal: [What does success look like?]</span>`;
+                    break;
+                    
+                case 'cot':
+                    prompt += analysis.stepByStep ? 
+                        `<span class="present">Let's think step by step:</span>\n` : 
+                        `<span class="missing">Let's think step by step:</span>\n`;
+                    
+                    prompt += "1. Understand the request: " + (analysis.action ? 
+                        `<span class="present">${safeTruncate(sanitizeInput(requestText), 60)}</span>\n` : 
+                        `<span class="missing">[Your request]</span>\n`);
+                    
+                    prompt += "2. Consider relevant context\n";
+                    prompt += "3. Break down into logical steps\n";
+                    prompt += "4. Analyze each component\n";
+                    prompt += "5. Form comprehensive response\n\n";
+                    
+                    prompt += analysis.finalAnswer ? 
+                        `<span class="present">Final Answer:</span>` : 
+                        `<span class="missing">Final Answer:</span>`;
+                    break;
+                    
+                case 'role':
+                    prompt += analysis.roleAssigned ? 
+                        `<span class="present">Role assigned in your prompt</span>\n\n` : 
+                        `<span class="missing">You are a [expert role relevant to task].</span>\n\n`;
+                    
+                    prompt += "Task: " + (analysis.task ? 
+                        `<span class="present">${safeTruncate(sanitizeInput(requestText), 60)}</span>\n\n` : 
+                        `<span class="missing">[Clearly state the task]</span>\n\n`);
+                    
+                    prompt += analysis.expertise ? 
+                        `<span class="present">Provide expert insights with deep knowledge.</span>\n` : 
+                        `<span class="missing">Provide insights demonstrating expertise and innovation.</span>\n`;
+                    
+                    prompt += "Structure response with clear sections.";
+                    break;
+                    
+                default:
+                    prompt = sanitizeInput(requestText);
+            }
+            
+            return prompt;
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const userInput = document.getElementById('user-input');
+            const frameworkSelect = document.getElementById('framework');
+            const generateBtn = document.getElementById('generate-btn');
+            const outputText = document.getElementById('output-text');
+            const copyBtn = document.getElementById('copy-btn');
+            const scoreCard = document.getElementById('score-card');
+            const scoreDisplay = document.getElementById('score-display');
+            const scoreDescription = document.getElementById('score-description');
+            const scoreProgress = document.getElementById('score-progress');
+            const clarityScore = document.getElementById('clarity-score');
+            const specificityScore = document.getElementById('specificity-score');
+            const contextScore = document.getElementById('context-score');
+            const formatScore = document.getElementById('format-score');
+            const frameworkToggle = document.getElementById('framework-toggle');
+            const frameworkContent = document.getElementById('framework-content');
+            const charCount = document.getElementById('char-count');
+            const btnText = document.getElementById('btn-text');
+            
+            // Character counter
+            userInput.addEventListener('input', function() {
+                const count = this.value.length;
+                charCount.textContent = `${count}/10000`;
+                charCount.className = 'char-counter' + (count > 9500 ? ' warning' : '');
+            });
+            
+            // Toggle framework info
+            frameworkToggle.addEventListener('click', function() {
+                frameworkContent.classList.toggle('active');
+                const icon = frameworkToggle.querySelector('i');
+                if (frameworkContent.classList.contains('active')) {
+                    icon.className = 'fas fa-chevron-up';
+                } else {
+                    icon.className = 'fas fa-chevron-down';
+                }
+            });
+            
+            // Update framework info
+            function updateFrameworkInfo() {
+                const selected = frameworkSelect.value;
+                if (selected === 'create') {
+                    frameworkContent.innerHTML = `
+                        <h3>CREATE Framework</h3>
+                        <p><strong>C</strong>ontext, <strong>R</strong>equest, <strong>E</strong>xamples, <strong>A</strong>djustments, <strong>T</strong>ry again, <strong>E</strong>valuate</p>
+                        <p>This comprehensive framework ensures your prompt includes all essential elements for high-quality AI responses.</p>
+                    `;
+                } else if (selected === 'race') {
+                    frameworkContent.innerHTML = `
+                        <h3>RACE Framework</h3>
+                        <p><strong>R</strong>ole, <strong>A</strong>ction, <strong>C</strong>ontext, <strong>E</strong>xpectation</p>
+                        <p>Define the AI's role, desired action, relevant context, and expected output format. Ideal for professional scenarios.</p>
+                    `;
+                } else if (selected === 'tag') {
+                    frameworkContent.innerHTML = `
+                        <h3>TAG Framework</h3>
+                        <p><strong>T</strong>ask, <strong>A</strong>ction, <strong>G</strong>oal</p>
+                        <p>Simple but effective framework that clearly defines what needs to be done, how to do it, and what success looks like.</p>
+                    `;
+                } else if (selected === 'cot') {
+                    frameworkContent.innerHTML = `
+                        <h3>Chain of Thought (CoT)</h3>
+                        <p>Step-by-step reasoning process</p>
+                        <p>Ask the AI to show its thinking process before providing the final answer. Leads to more accurate and logical responses.</p>
+                    `;
+                } else if (selected === 'role') {
+                    frameworkContent.innerHTML = `
+                        <h3>Role-Based Prompting</h3>
+                        <p>Expert persona assignment</p>
+                        <p>Assign a specific expert role to the AI to get more specialized, authoritative, and professional responses.</p>
+                    `;
+                }
+            }
+            
+            // Auto-generate on framework change
+            frameworkSelect.addEventListener('change', function() {
+                updateFrameworkInfo();
+                if (userInput.value.trim()) {
+                    generatePrompt();
+                }
+            });
+            
+            // Main generation function
+            function generatePrompt() {
+                const input = userInput.value;
+                const framework = frameworkSelect.value;
+                
+                generateBtn.disabled = true;
+                btnText.innerHTML = '<span class="loading"></span> Analyzing...';
+                
+                setTimeout(() => {
+                    try {
+                        const evaluation = evaluatePromptAdvanced(input, framework);
+                        
+                        // Update score card
+                        scoreCard.style.display = 'block';
+                        scoreDisplay.textContent = evaluation.score || '-';
+                        scoreDescription.textContent = evaluation.description;
+                        scoreProgress.style.width = `${evaluation.score * 10}%`;
+                        
+                        // Update metrics
+                        clarityScore.textContent = evaluation.metrics.clarity || '-';
+                        specificityScore.textContent = evaluation.metrics.specificity || '-';
+                        contextScore.textContent = evaluation.metrics.context || '-';
+                        formatScore.textContent = evaluation.metrics.format || '-';
+                        
+                        if (!input.trim()) {
+                            outputText.innerHTML = `
+                                <div class="empty-state">
+                                    <i class="fas fa-comment-dots"></i>
+                                    <p>Please enter your prompt to get started!</p>
+                                </div>
+                            `;
+                            copyBtn.disabled = true;
+                        } else {
+                            const analysis = analyzePrompt(input, framework);
+                            const optimizedPrompt = generateOptimizedPrompt(input, framework, analysis);
+                            outputText.innerHTML = optimizedPrompt;
+                            copyBtn.disabled = false;
+                        }
+                    } catch (error) {
+                        console.error('Generation error:', error);
+                        outputText.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-exclamation-triangle" style="color: var(--error);"></i>
+                                <p>An error occurred. Please try again.</p>
+                            </div>
+                        `;
+                        copyBtn.disabled = true;
+                    } finally {
+                        generateBtn.disabled = false;
+                        btnText.textContent = 'Analyze & Improve My Prompt';
+                    }
+                }, 150);
+            }
+            
+            generateBtn.addEventListener('click', generatePrompt);
+            
+            // Copy functionality
+            copyBtn.addEventListener('click', function() {
+                if (this.disabled) return;
+                
+                const tempElement = document.createElement('div');
+                tempElement.innerHTML = outputText.innerHTML;
+                const plainText = tempElement.textContent || tempElement.innerText || "";
+                
+                navigator.clipboard.writeText(plainText).then(() => {
+                    const originalHTML = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalHTML;
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+            });
+            
+            // Initialize
+            updateFrameworkInfo();
+            
+            // Auto-generate for demo
+            setTimeout(() => {
+                generatePrompt();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
